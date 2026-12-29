@@ -31,7 +31,7 @@ function About() {
       {PARTS.map(([id, heading, text]) => (
         <section key={id} id={id} className="mt-8 rounded-2xl border bg-card p-6">
           <h2 className="text-xl font-bold">{heading}</h2>
-          <p className="mt-2 text-muted-foreground">{text}</p>
+          <p className="mt-2 break-words text-muted-foreground">{text}</p>
         </section>
       ))}
     </main>
