@@ -13,17 +13,17 @@ const ACTIONS = [
 ] as const;
 
 const ACTIVITY = [
-  ["Salary — Northwind", "+$XXXXXXX"],
-  ["Grocery market", "−$XXXXXXX"],
-  ["Electricity bill", "−$XXXXXXX"],
-  ["Savings deposit", "+$XXXXXXX"],
+  ["Salary — Northwind", "+$4,200.00"],
+  ["Grocery market", "−$86.40"],
+  ["Electricity bill", "−$120.00"],
+  ["Savings deposit", "+$350.00"],
 ] as const;
 
 function Balance() {
   return (
     <div className="bg-navy-gradient rounded-xl p-3">
       <p className="text-[0.6rem] opacity-80">Total balance</p>
-      <p className="text-2xl font-extrabold">$XXXXXXX</p>
+      <p className="text-2xl font-extrabold">$24,860.50</p>
       <div className="mt-3 grid grid-cols-4 gap-1">
         {ACTIONS.map(([label, Glyph]) => (
           <span key={label} className="rounded-md bg-on-color/15 py-1.5 text-center text-[0.5rem]">
@@ -85,7 +85,7 @@ export function PhoneHome({ className }: { className?: string }) {
     <Phone className={className ?? ""}>
       <Balance />
       <p className="mt-3 text-xs font-bold">My accounts</p>
-      {[["Personal checking", "$XXXXXXX"], ["Savings · Holiday", "$XXXXXXX"]].map(([name, amount]) => (
+      {[["Personal checking", "$24,860.50"], ["Savings · Holiday", "$3,240.00"]].map(([name, amount]) => (
         <div key={name} className="mt-2 rounded-lg border p-2 text-[0.65rem]">
           <p className="text-muted-foreground">{name}</p>
           <p className="font-bold">{amount}</p>
@@ -106,7 +106,7 @@ export function PhoneGallery() {
       </Phone>
       <Phone>
         <p className="text-xs font-bold">Savings goals</p>
-        <p className="text-lg font-extrabold">$XXXXXXX</p>
+        <p className="text-lg font-extrabold">$3,240.00</p>
         <svg viewBox="0 0 100 60" className="h-24 w-full text-positive">
           <polyline fill="none" stroke="currentColor" strokeWidth="2" points="0,52 12,48 22,42 34,38 46,32 58,26 70,22 82,16 92,12 100,6" />
         </svg>

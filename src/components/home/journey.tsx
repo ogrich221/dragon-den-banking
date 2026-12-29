@@ -7,6 +7,8 @@ import { Section } from "@/components/section";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import { formatCredits } from "@/lib/demo-bank";
+import { loanPayment, savingsFutureValue } from "@/lib/demo-market";
 import { useBank } from "@/lib/demo-store";
 import type { CardId } from "@/lib/demo-content";
 
@@ -95,13 +97,13 @@ function Range({ label, value, shown, min, max, step, onChange }: {
   );
 }
 
-function Outcome({ labels }: { labels: [string, string] }) {
+function Outcome({ items }: { items: [string, number][] }) {
   return (
     <dl className="bg-navy-gradient mt-6 grid grid-cols-2 gap-3 rounded-xl p-4">
-      {labels.map((label) => (
+      {items.map(([label, value]) => (
         <div key={label}>
           <dt className="text-xs opacity-80">{label}</dt>
-          <dd className="text-xl font-extrabold">$XXXXXXX</dd>
+          <dd className="text-xl font-extrabold">{formatCredits(Math.round(value) * 100)}</dd>
         </div>
       ))}
     </dl>
@@ -116,23 +118,25 @@ export function Calculators() {
   const [loan, setLoan] = useState(15_000);
   const [apr, setApr] = useState(9.5);
   const [months, setMonths] = useState(36);
+  const future = savingsFutureValue(start, monthly, rate, years);
+  const payment = loanPayment(loan, apr, months);
   return (
     <Section id="calculators" eyebrow="Plan ahead" title="See what your money can do" text="Model your savings growth and estimate monthly loan repayments with our interactive planning tools." className="bg-card">
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border p-6 shadow-soft">
           <h3 className="text-lg font-bold">Savings calculator</h3>
-          <Range label="Starting amount" value={start} shown="$XXXXXXX" min={0} max={50_000} step={500} onChange={setStart} />
-          <Range label="Monthly deposit" value={monthly} shown="$XXXXXXX" min={0} max={3000} step={50} onChange={setMonthly} />
+          <Range label="Starting amount" value={start} shown={`$${start.toLocaleString("en-US")}`} min={0} max={50_000} step={500} onChange={setStart} />
+          <Range label="Monthly deposit" value={monthly} shown={`$${monthly}`} min={0} max={3000} step={50} onChange={setMonthly} />
           <Range label="Interest rate" value={rate} shown={`${rate}%`} min={0} max={10} step={0.5} onChange={setRate} />
           <Range label="Years" value={years} shown={String(years)} min={1} max={30} step={1} onChange={setYears} />
-          <Outcome labels={["Future value", "Interest earned"]} />
+          <Outcome items={[["Future value", future], ["Interest earned", future - start - monthly * years * 12]]} />
         </div>
         <div className="rounded-2xl border p-6 shadow-soft">
           <h3 className="text-lg font-bold">Loan calculator</h3>
-          <Range label="Loan amount" value={loan} shown="$XXXXXXX" min={1000} max={100_000} step={1000} onChange={setLoan} />
+          <Range label="Loan amount" value={loan} shown={`$${loan.toLocaleString("en-US")}`} min={1000} max={100_000} step={1000} onChange={setLoan} />
           <Range label="Loan interest rate" value={apr} shown={`${apr}%`} min={1} max={30} step={0.5} onChange={setApr} />
           <Range label="Term (months)" value={months} shown={String(months)} min={6} max={120} step={6} onChange={setMonths} />
-          <Outcome labels={["Monthly payment", "Total interest"]} />
+          <Outcome items={[["Monthly payment", payment], ["Total interest", payment * months - loan]]} />
         </div>
       </div>
     </Section>

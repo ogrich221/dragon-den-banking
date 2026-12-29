@@ -7,6 +7,7 @@ import { Icon } from "@/components/icons";
 import { Section } from "@/components/section";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { formatCredits } from "@/lib/demo-bank";
 import { useBank } from "@/lib/demo-store";
 import { cn } from "@/lib/utils";
 
@@ -72,10 +73,10 @@ export function Pricing() {
             )}
             <h3 className="font-bold">{plan.name}</h3>
             <p className="mt-2 text-4xl font-extrabold">
-              $XXXXXXX <span className="text-sm font-normal text-muted-foreground">per month</span>
+              {formatCredits(plan.monthlyFee)} <span className="text-sm font-normal text-muted-foreground">per month</span>
             </p>
             <dl className="mt-4 space-y-2 text-sm">
-              {[["Transfer fees", plan.transferFee], ["Card fees", plan.cardFee], ["Account limit", "Up to $XXXXXXX per payment"], ["Eligibility", plan.eligibility]].map(([term, detail]) => (
+              {[["Transfer fees", plan.transferFee], ["Card fees", plan.cardFee], ["Account limit", `Up to ${formatCredits(plan.limit)} per payment`], ["Eligibility", plan.eligibility]].map(([term, detail]) => (
                 <div key={term} className="border-b pb-2">
                   <dt className="text-xs text-muted-foreground">{term}</dt>
                   <dd className="font-medium">{detail}</dd>
