@@ -45,3 +45,8 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Demo data
+
+- Demo state lives only in the visitor's browser tab (`src/lib/demo-store.ts`): no real accounts, server storage, or personal or payment details — why: this concept must not be able to collect from or mislead real people.
+- The demo label is rendered by the document shell in `__root.tsx` — why: every page, error states included, must carry it.

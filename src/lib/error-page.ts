@@ -18,6 +18,7 @@ export function renderErrorPage(): string {
   </head>
   <body>
     <div class="card">
+      <p><strong>Demo — not a real bank</strong></p>
       <h1>This page didn't load</h1>
       <p>Something went wrong on our end. You can try refreshing or head back home.</p>
       <div class="actions">
