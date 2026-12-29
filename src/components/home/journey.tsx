@@ -7,16 +7,14 @@ import { Section } from "@/components/section";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
-import { formatCredits } from "@/lib/demo-bank";
-import { loanPayment, savingsFutureValue } from "@/lib/demo-market";
 import { useBank } from "@/lib/demo-store";
 import type { CardId } from "@/lib/demo-content";
 
 const STEPS = [
-  [UserPlus, "Create your profile", "A made-up name and country. It takes a minute."],
-  [ShieldCheck, "Secure your PIN", "Learn the on-screen practice PIN and switch on an extra check."],
-  [BadgeCheck, "Verify your identity", "A pretend check. No ID or photo is uploaded."],
-  [Rocket, "Start banking", "Once the demo admin approves you, your dashboard is ready."],
+  [UserPlus, "Create your profile", "Enter your basic details and country of residence in under two minutes."],
+  [ShieldCheck, "Secure your PIN", "Set up your personal security PIN and enable two-factor verification."],
+  [BadgeCheck, "Verify your identity", "Complete a quick, encrypted identity check to unlock full account access."],
+  [Rocket, "Start banking", "Access your dashboard immediately to manage funds, cards, and payments."],
 ] as const;
 
 export function Steps() {
@@ -49,7 +47,7 @@ export function Cards() {
   const [picked, setPicked] = useState<CardId>("classic");
   const current = available.find((card) => card.id === picked) ?? available[0];
   return (
-    <Section id="cards" eyebrow="Cards" title="Pick a Card That Fits Your Style." text="Virtual or physical designs to imagine with. Tap a card to see what it offers.">
+    <Section id="cards" eyebrow="Cards" title="Pick a Card That Fits Your Style." text="Choose from virtual or physical cards tailored to your lifestyle. Select a card to explore its benefits.">
       <div className="grid justify-items-center gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {available.map((card) => (
           <button
@@ -97,13 +95,13 @@ function Range({ label, value, shown, min, max, step, onChange }: {
   );
 }
 
-function Outcome({ items }: { items: [string, number][] }) {
+function Outcome({ labels }: { labels: [string, string] }) {
   return (
     <dl className="bg-navy-gradient mt-6 grid grid-cols-2 gap-3 rounded-xl p-4">
-      {items.map(([label, value]) => (
+      {labels.map((label) => (
         <div key={label}>
           <dt className="text-xs opacity-80">{label}</dt>
-          <dd className="text-xl font-extrabold">{formatCredits(Math.round(value) * 100)}</dd>
+          <dd className="text-xl font-extrabold">$XXXXXXX</dd>
         </div>
       ))}
     </dl>
@@ -118,25 +116,23 @@ export function Calculators() {
   const [loan, setLoan] = useState(15_000);
   const [apr, setApr] = useState(9.5);
   const [months, setMonths] = useState(36);
-  const future = savingsFutureValue(start, monthly, rate, years);
-  const payment = loanPayment(loan, apr, months);
   return (
-    <Section id="calculators" eyebrow="Plan ahead" title="See what your money can do" text="Illustrations only, not an offer or advice." className="bg-card">
+    <Section id="calculators" eyebrow="Plan ahead" title="See what your money can do" text="Model your savings growth and estimate monthly loan repayments with our interactive planning tools." className="bg-card">
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border p-6 shadow-soft">
           <h3 className="text-lg font-bold">Savings calculator</h3>
-          <Range label="Starting amount" value={start} shown={`¤${start.toLocaleString("en-US")}`} min={0} max={50_000} step={500} onChange={setStart} />
-          <Range label="Monthly deposit" value={monthly} shown={`¤${monthly}`} min={0} max={3000} step={50} onChange={setMonthly} />
+          <Range label="Starting amount" value={start} shown="$XXXXXXX" min={0} max={50_000} step={500} onChange={setStart} />
+          <Range label="Monthly deposit" value={monthly} shown="$XXXXXXX" min={0} max={3000} step={50} onChange={setMonthly} />
           <Range label="Interest rate" value={rate} shown={`${rate}%`} min={0} max={10} step={0.5} onChange={setRate} />
           <Range label="Years" value={years} shown={String(years)} min={1} max={30} step={1} onChange={setYears} />
-          <Outcome items={[["Future value", future], ["Interest earned", future - start - monthly * years * 12]]} />
+          <Outcome labels={["Future value", "Interest earned"]} />
         </div>
         <div className="rounded-2xl border p-6 shadow-soft">
           <h3 className="text-lg font-bold">Loan calculator</h3>
-          <Range label="Loan amount" value={loan} shown={`¤${loan.toLocaleString("en-US")}`} min={1000} max={100_000} step={1000} onChange={setLoan} />
+          <Range label="Loan amount" value={loan} shown="$XXXXXXX" min={1000} max={100_000} step={1000} onChange={setLoan} />
           <Range label="Loan interest rate" value={apr} shown={`${apr}%`} min={1} max={30} step={0.5} onChange={setApr} />
           <Range label="Term (months)" value={months} shown={String(months)} min={6} max={120} step={6} onChange={setMonths} />
-          <Outcome items={[["Monthly payment", payment], ["Total interest", payment * months - loan]]} />
+          <Outcome labels={["Monthly payment", "Total interest"]} />
         </div>
       </div>
     </Section>

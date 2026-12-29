@@ -11,7 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import { BackToTop, DemoRibbon, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { BackToTop, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -82,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#0b4a7a" },
-      { title: "D&D Institution — Demo, not a real bank" },
-      { name: "description", content: "Demo — not a real bank. A digital banking concept with fictional balances." },
-      { property: "og:title", content: "D&D Institution — Demo, not a real bank" },
-      { property: "og:description", content: "Demo — not a real bank. A digital banking concept with fictional balances." },
+      { title: "D&D Institution — Modern International Digital Banking" },
+      { name: "description", content: "Smart, secure international digital banking for everyday spending, savings, cards, and global investments." },
+      { property: "og:title", content: "D&D Institution — Modern International Digital Banking" },
+      { property: "og:description", content: "Smart, secure international digital banking for everyday spending, savings, cards, and global investments." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -115,7 +115,6 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <DemoRibbon />
         {children}
         <Scripts />
       </body>

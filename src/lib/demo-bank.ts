@@ -317,7 +317,7 @@ export function parseAmount(text: string): number | null {
 const creditFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function formatCredits(cents: number): string {
-  return `${cents < 0 ? "−" : ""}¤${creditFormat.format(Math.abs(cents) / 100)}`;
+  return `${cents < 0 ? "−" : ""}$${creditFormat.format(Math.abs(cents) / 100)}`;
 }
 
 const dayFormat = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });

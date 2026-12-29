@@ -42,7 +42,7 @@ export function BillCentre({ customer, initial }: { customer: Customer; initial:
         <Panel title={`Pay ${selected.name}`}>
           <form onSubmit={submit} className="max-w-md space-y-4">
             <TextField label="Made-up reference" value={reference} onChange={(v) => setReference(v.slice(0, 30))} placeholder="DEMO-123" />
-            <TextField label="Amount (¤)" value={amount} onChange={setAmount} decimal />
+            <TextField label="Amount ($)" value={amount} onChange={setAmount} decimal />
             <Button type="submit">Review payment</Button>
           </form>
         </Panel>
@@ -108,8 +108,8 @@ export function Invest({ customer, initialAsset, initialSide }: { customer: Cust
               <Button type="button" variant={side === "buy" ? "default" : "outline"} onClick={() => setSide("buy")}>Buy</Button>
               <Button type="button" variant={side === "sell" ? "default" : "outline"} onClick={() => setSide("sell")}>Sell</Button>
             </div>
-            <SelectField label="Asset" value={assetId} onChange={setAssetId} options={ASSETS.map((a) => [a.id, `${a.name} · ¤${a.price.toLocaleString("en-US")}`] as const)} />
-            <TextField label="Amount (¤)" value={amount} onChange={setAmount} decimal />
+            <SelectField label="Asset" value={assetId} onChange={setAssetId} options={ASSETS.map((a) => [a.id, `${a.name} · $${a.price.toLocaleString("en-US")}`] as const)} />
+            <TextField label="Amount ($)" value={amount} onChange={setAmount} decimal />
             {asset && <p className="text-xs text-muted-foreground">You hold {unitsHeld(bank, customer.id, asset.id).toFixed(4)} {asset.symbol}</p>}
             <Button type="submit" className="w-full">Review {side === "buy" ? "purchase" : "sale"}</Button>
           </form>
@@ -185,7 +185,7 @@ export function Savings({ customer }: { customer: Customer }) {
           <p className="mb-2 text-sm">{formatCredits(goal.saved)} of {formatCredits(goal.target)}</p>
           <Progress aria-label={`${goal.name} progress`} value={Math.min(100, (goal.saved / goal.target) * 100)} />
           <div className="mt-4 flex max-w-md flex-wrap items-end gap-2">
-            <TextField label="Amount (¤)" value={amounts[goal.id] ?? ""} onChange={(v) => setAmounts({ ...amounts, [goal.id]: v })} decimal />
+            <TextField label="Amount ($)" value={amounts[goal.id] ?? ""} onChange={(v) => setAmounts({ ...amounts, [goal.id]: v })} decimal />
             <Button onClick={() => shift(goal.id, 1)}>Add</Button>
             <Button variant="outline" onClick={() => shift(goal.id, -1)}>Take out</Button>
           </div>
@@ -194,7 +194,7 @@ export function Savings({ customer }: { customer: Customer }) {
       <Panel title="New savings goal">
         <form onSubmit={create} className="max-w-md space-y-4">
           <TextField label="Goal name" value={name} onChange={(v) => setName(v.slice(0, 30))} />
-          <TextField label="Target (¤)" value={target} onChange={setTarget} decimal />
+          <TextField label="Target ($)" value={target} onChange={setTarget} decimal />
           <Button type="submit">Create goal</Button>
         </form>
       </Panel>

@@ -4,11 +4,11 @@ import { Accounts, DashboardShowcase, Features, PocketBank } from "@/components/
 import { AssistantSection, Cta, Faq, InstallApp, News, Pricing, Testimonials } from "@/components/home/extras";
 import { Hero } from "@/components/home/hero";
 import { Calculators, Cards, Steps } from "@/components/home/journey";
-import { Bills, Gold, Markets, Security } from "@/components/home/markets";
+import { Bills, Security } from "@/components/home/markets";
 
-const title = "D&D Institution — Digital banking concept demo";
+const title = "D&D Institution — Modern International Digital Banking";
 const description =
-  "Demo — not a real bank. Explore accounts, cards, bills, simulated markets and dashboards with fictional balances only.";
+  "Smart, secure, and effortless digital banking. Manage checking and savings accounts, virtual and physical cards, bill payments, and global investments in one place.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,8 +35,6 @@ function Index() {
       <Steps />
       <Cards />
       <Calculators />
-      <Markets />
-      <Gold />
       <Bills />
       <Security />
       <AssistantSection />

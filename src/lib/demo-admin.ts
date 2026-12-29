@@ -69,7 +69,7 @@ export function adjustBalance(
   const action = `Adjusted ${customer.name} by ${formatCredits(change.amount)}`;
   return adminAction(bank, "customers", action, at, (current) => {
     if (!Number.isInteger(change.amount) || change.amount === 0) return fail("Enter an amount above zero.");
-    if (Math.abs(change.amount) > 100_000_000) return fail("Keep each change to ¤1,000,000 or less.");
+    if (Math.abs(change.amount) > 100_000_000) return fail("Keep each change to $1,000,000 or less.");
     const balance = customer.balance + change.amount;
     if (balance < 0) return fail("A demo balance cannot go below zero.");
     const entry = {

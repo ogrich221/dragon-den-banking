@@ -19,7 +19,6 @@ export function DemoRibbon() {
 
 const NAV = [
   { hash: "personal", label: "Personal Banking" },
-  { hash: "investing", label: "Investing" },
   { hash: "payments", label: "Payments" },
   { hash: "support", label: "Support" },
 ] as const;
@@ -80,7 +79,7 @@ export function SiteHeader() {
             <SheetContent className="pt-14">
               <SheetHeader>
                 <SheetTitle>Menu</SheetTitle>
-                <SheetDescription>{DEMO_LABEL}</SheetDescription>
+                <SheetDescription>International Digital Banking</SheetDescription>
               </SheetHeader>
               <nav aria-label="Menu" className="flex flex-col gap-1 px-4 font-medium">
                 {NAV.map((item) => (
@@ -111,16 +110,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: "Debit Cards", to: "/", hash: "cards" },
       { label: "Payments", to: "/", hash: "payments" },
       { label: "Account Benefits", to: "/", hash: "pricing" },
-    ],
-  },
-  {
-    title: "Investing",
-    links: [
-      { label: "Cryptocurrency", to: "/", hash: "investing" },
-      { label: "Stocks", to: "/", hash: "investing" },
-      { label: "Gold", to: "/", hash: "gold" },
-      { label: "Forex", to: "/", hash: "investing" },
-      { label: "Market Information", to: "/", hash: "investing" },
     ],
   },
   {
@@ -184,7 +173,7 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-        <p className="mt-10 text-sm">Social media: no accounts exist for this concept.</p>
+        <p className="mt-10 text-sm">Stay connected with D&amp;D Institution for product updates and market insights.</p>
         <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-ink-foreground/20 pt-6 text-sm">
           {LEGAL.map(([hash, label]) => (
             <Link key={hash} to="/legal" hash={hash} className="underline">
@@ -193,8 +182,7 @@ export function SiteFooter() {
           ))}
         </div>
         <p className="mt-4 text-sm">
-          © 2026 D&amp;D Institution. {DEMO_LABEL}. It holds no money and has no banking licence or
-          deposit insurance.
+          © 2026 D&amp;D Institution. All rights reserved. International digital banking and wealth management.
         </p>
       </div>
     </footer>

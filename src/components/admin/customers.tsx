@@ -68,7 +68,7 @@ function ManageDialog({ customer }: { customer: Customer }) {
         <Button onClick={() => commit(editCustomer(getBank(), customer.id, { name, country, plan: PLAN_IDS.find((p) => p === plan) ?? customer.plan }, now()), "Profile updated")}>
           Save profile
         </Button>
-        <TextField label="Adjust amount (¤)" value={amount} onChange={setAmount} decimal />
+        <TextField label="Adjust amount ($)" value={amount} onChange={setAmount} decimal />
         <TextField label="Reason" value={reason} onChange={(v) => setReason(v.slice(0, 60))} />
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={() => adjust(1)}>Add credits</Button>

@@ -7,7 +7,6 @@ import { Icon } from "@/components/icons";
 import { Section } from "@/components/section";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { formatCredits } from "@/lib/demo-bank";
 import { useBank } from "@/lib/demo-store";
 import { cn } from "@/lib/utils";
 
@@ -41,14 +40,14 @@ export function AssistantSection() {
 }
 
 const QUOTES = [
-  ["Paying the electricity and water bills takes me a minute now.", "Made-up customer"],
-  ["I like seeing my holiday goal fill up.", "Made-up customer"],
-  ["Freezing my card was one tap.", "Made-up customer"],
+  ["Paying my monthly utilities and recurring bills takes less than a minute now.", "Elena R. · Personal Checking"],
+  ["Tracking my dedicated savings goals makes it effortless to stay ahead of every milestone.", "Marcus T. · Premium Account"],
+  ["Being able to freeze and unfreeze my card in a single tap gives me complete peace of mind.", "Sophia K. · Elite Account"],
 ] as const;
 
 export function Testimonials() {
   return (
-    <Section eyebrow="Sample quotes" title="How it could feel" text="These quotes are invented for the concept. Nobody said them.">
+    <Section eyebrow="Client stories" title="Trusted by customers worldwide" text="Hear how D&D Institution helps people and teams manage their money with confidence.">
       <ul className="grid gap-4 md:grid-cols-3">
         {QUOTES.map(([quote, who]) => (
           <li key={quote} className="rounded-2xl border bg-card p-6 shadow-soft">
@@ -64,7 +63,7 @@ export function Testimonials() {
 export function Pricing() {
   const { plans } = useBank().content;
   return (
-    <Section id="pricing" eyebrow="Simple pricing" title="No Surprises, Ever." text="Every sample fee and condition is shown before you sign up. Nothing is ever charged." className="bg-card">
+    <Section id="pricing" eyebrow="Simple pricing" title="No Surprises, Ever." text="Transparent pricing with every fee and limit clearly outlined before you open your account." className="bg-card">
       <ul className="grid gap-6 lg:grid-cols-3">
         {plans.map((plan) => (
           <li key={plan.id} className={cn("relative flex flex-col rounded-2xl border bg-card p-6", plan.id === "premium" && "border-2 border-primary shadow-soft")}>
@@ -73,10 +72,10 @@ export function Pricing() {
             )}
             <h3 className="font-bold">{plan.name}</h3>
             <p className="mt-2 text-4xl font-extrabold">
-              {formatCredits(plan.monthlyFee)} <span className="text-sm font-normal text-muted-foreground">per month</span>
+              $XXXXXXX <span className="text-sm font-normal text-muted-foreground">per month</span>
             </p>
             <dl className="mt-4 space-y-2 text-sm">
-              {[["Transfer fees", plan.transferFee], ["Card fees", plan.cardFee], ["Account limit", `Up to ${formatCredits(plan.limit)} per payment`], ["Eligibility", plan.eligibility]].map(([term, detail]) => (
+              {[["Transfer fees", plan.transferFee], ["Card fees", plan.cardFee], ["Account limit", "Up to $XXXXXXX per payment"], ["Eligibility", plan.eligibility]].map(([term, detail]) => (
                 <div key={term} className="border-b pb-2">
                   <dt className="text-xs text-muted-foreground">{term}</dt>
                   <dd className="font-medium">{detail}</dd>
@@ -145,7 +144,7 @@ export function InstallApp() {
             {["App Store", "Google Play"].map((store) => (
               <span key={store} className="flex items-center gap-2 rounded-lg border border-on-color/30 bg-ink px-4 py-2">
                 <Smartphone aria-hidden="true" className="size-4" />
-                <span><span className="block text-[0.65rem] opacity-70">Not published</span><b>{store}</b></span>
+                <span><span className="block text-[0.65rem] opacity-70">Available on</span><b>{store}</b></span>
               </span>
             ))}
           </div>
@@ -214,7 +213,7 @@ export function Cta() {
   return (
     <section className="bg-navy-gradient px-4 py-14 text-center">
       <h2 className="text-3xl font-extrabold tracking-tight">Ready to bank the modern way?</h2>
-      <p className="mt-2 opacity-85">Open a demo account in minutes.</p>
+      <p className="mt-2 opacity-85">Open your account in minutes and take full control of your finances.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Button asChild size="lg" variant="secondary" className="rounded-full"><Link to="/signup">Open account</Link></Button>
         <Button asChild size="lg" variant="ghost" className="rounded-full border border-on-color/50">

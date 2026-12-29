@@ -134,7 +134,7 @@ export function CashForm({ customer, mode }: { customer: Customer; mode: "deposi
         This only changes your fictional balance. No card, bank transfer, crypto or cash is involved.
       </p>
       <form onSubmit={submit} className="max-w-md space-y-4">
-        <TextField label="Amount (¤)" value={amount} onChange={setAmount} decimal />
+        <TextField label="Amount ($)" value={amount} onChange={setAmount} decimal />
         <Button type="submit">{label}</Button>
       </form>
       {dialog}
@@ -170,7 +170,7 @@ export function TransferForm({ customer }: { customer: Customer }) {
       <p className="mb-4 text-sm text-muted-foreground">Transfers only move fictional credits between demo customers.</p>
       <form onSubmit={submit} className="max-w-md space-y-4">
         <SelectField label="Send to" value={to} onChange={setTo} options={others.map((c) => [c.id, `${c.name} · ${c.country}`] as const)} />
-        <TextField label="Amount (¤)" value={amount} onChange={setAmount} decimal />
+        <TextField label="Amount ($)" value={amount} onChange={setAmount} decimal />
         <TextField label="Note (optional)" value={note} onChange={(value) => setNote(value.slice(0, 40))} />
         <Button type="submit">Review transfer</Button>
       </form>

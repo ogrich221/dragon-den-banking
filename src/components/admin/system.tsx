@@ -106,7 +106,7 @@ export function AdminSecurity() {
       </Panel>
       <Panel title="Security settings">
         <div className="max-w-sm space-y-3">
-          <TextField label="Flag payments at or above (¤)" value={threshold} onChange={setThreshold} decimal />
+          <TextField label="Flag payments at or above ($)" value={threshold} onChange={setThreshold} decimal />
           <Button size="sm" onClick={() => {
             const cents = parseAmount(threshold);
             if (cents) commit(setFlagThreshold(getBank(), cents, now()), "Review threshold saved");

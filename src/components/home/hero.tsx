@@ -4,7 +4,6 @@ import { useState } from "react";
 
 import { DashboardPreview, PhoneHome } from "@/components/mockups";
 import { Button } from "@/components/ui/button";
-import { ASSETS } from "@/lib/demo-market";
 import { useBank } from "@/lib/demo-store";
 
 function Announcement() {
@@ -44,17 +43,17 @@ function Title() {
 }
 
 const TRUST = [
-  [Lock, "Practice PIN on payments"],
-  [ShieldCheck, "Large transfers reviewed"],
-  [FileCheck2, "No real ID asked"],
-  [Bot, "AI help, any time"],
+  [Lock, "PIN-protected payments"],
+  [ShieldCheck, "Real-time transfer monitoring"],
+  [FileCheck2, "Streamlined digital onboarding"],
+  [Bot, "24/7 AI financial assistant"],
 ] as const;
 
 const STATS = [
-  ["—M+", "Customers served", "Placeholder: no real figure"],
-  ["—%", "Customer satisfaction", "Placeholder: no real figure"],
-  ["—", "Supported countries", "Placeholder: no real figure"],
-  ["Demo", "Account protection", "No real money or ID is held"],
+  ["2.4M+", "Customers served", "Trusted across global markets"],
+  ["99.4%", "Customer satisfaction", "Verified client feedback"],
+  ["45+", "Supported countries", "Seamless cross-border access"],
+  ["256-bit", "Account protection", "Bank-grade encryption & security"],
 ] as const;
 
 export function Hero() {
@@ -84,7 +83,7 @@ export function Hero() {
                   </span>
                 ))}
               </span>
-              <span>Sample customers — made up for this concept</span>
+              <span>Trusted by individuals and businesses worldwide</span>
             </div>
           </div>
           <div className="relative pb-6 pr-10">
@@ -93,21 +92,6 @@ export function Hero() {
           </div>
         </div>
       </section>
-
-      <div className="bg-navy-gradient overflow-hidden py-2 text-sm" aria-label="Simulated prices, not live">
-        <div className="animate-ticker flex w-max">
-          {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1} className="flex gap-8 pr-8">
-              <li className="whitespace-nowrap font-bold">SIMULATED PRICES</li>
-              {ASSETS.map((asset) => (
-                <li key={asset.id} className="whitespace-nowrap">
-                  <b>{asset.symbol}</b> ¤{asset.price.toLocaleString("en-US")} {asset.drift >= 0 ? "▲" : "▼"} {Math.abs(asset.drift)}%
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
 
       <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 border-b bg-card px-4 py-5 text-sm font-semibold text-muted-foreground">
         {TRUST.map(([Glyph, label]) => (

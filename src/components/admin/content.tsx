@@ -145,7 +145,7 @@ export function AdminPlans() {
           <RowEditor
             key={plan.id}
             heading={`${plan.name} · ${formatCredits(plan.monthlyFee)} a month · limit ${formatCredits(plan.limit)}`}
-            fields={[["Name"], ["Monthly fee (¤)"], ["Limit per payment (¤)"], ["Transfer fees"], ["Card fees"], ["Eligibility"], ["Benefits (one per line)", true]]}
+            fields={[["Name"], ["Monthly fee ($)"], ["Limit per payment ($)"], ["Transfer fees"], ["Card fees"], ["Eligibility"], ["Benefits (one per line)", true]]}
             initial={[plan.name, String(plan.monthlyFee / 100), String(plan.limit / 100), plan.transferFee, plan.cardFee, plan.eligibility, plan.benefits.join("\n")]}
             onSave={([name = "", fee = "", limit = "", transferFee = "", cardFee = "", eligibility = "", benefits = ""]) =>
               save("Pricing", {

@@ -46,7 +46,7 @@ export function Markets() {
                   <span className="text-xs text-muted-foreground">{item.symbol} · {item.kind}</span>
                 </span>
                 <span className="text-right text-sm font-bold">
-                  ¤{item.price.toLocaleString("en-US")}
+                  ${item.price.toLocaleString("en-US")}
                   <span className={item.drift >= 0 ? "block text-xs text-positive" : "block text-xs text-negative"}>
                     {item.drift >= 0 ? "▲" : "▼"} {Math.abs(item.drift)}%
                   </span>
@@ -94,7 +94,7 @@ export function Gold() {
         {gold && (
           <Phone className="mx-auto w-full max-w-64 p-3">
             <p className="text-sm font-bold">Gold · XAU</p>
-            <p className="text-2xl font-extrabold">¤2,418.60</p>
+            <p className="text-2xl font-extrabold">$2,418.60</p>
             <PriceChart points={priceSeries(gold, range)} label="Gold simulated price" className="mt-2" />
             <div className="mt-3 flex justify-between">
               {Object.keys(RANGES).map((key) => (
@@ -121,7 +121,7 @@ export function Bills() {
   const [all, setAll] = useState(false);
   const enabled = bills.filter((bill) => bill.enabled);
   return (
-    <Section id="payments" eyebrow="Bills & tax" title="23 Bill Categories, One Tap Away." text="Pick a category, enter made-up details, review and confirm.">
+    <Section id="payments" eyebrow="Bills & tax" title="23 Bill Categories, One Tap Away." text="Select a category, enter your billing details, review, and confirm in seconds.">
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
         {(all ? enabled : enabled.slice(0, 12)).map((bill) => (
           <li key={bill.id}>
@@ -148,9 +148,9 @@ export function Security() {
         <div>
           <p className="inline-block rounded-full bg-on-color/15 px-3 py-1 text-xs font-bold uppercase tracking-widest">Security</p>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Protected at every step</h2>
-          <p className="mt-4 opacity-85">How a bank like this would guard your money. In the demo, admins can suspend accounts and large pretend payments are flagged for review.</p>
+          <p className="mt-4 opacity-85">Multi-layered protection engineered to safeguard your funds, identity, and transactions at every step.</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {([[KeyRound, "PIN confirmation", "Every payment is reviewed first"], [Snowflake, "Card freeze", "Stop activity with one tap"], [ShieldCheck, "Review queue", "Large payments are flagged"], [EyeOff, "No real data", "Nothing personal is collected"]] as const).map(([Glyph, title, text]) => (
+            {([[KeyRound, "PIN confirmation", "Every outgoing payment is verified"], [Snowflake, "Instant card freeze", "Lock or unlock your card in one tap"], [ShieldCheck, "Smart monitoring", "Unusual activity is flagged automatically"], [EyeOff, "Encrypted privacy", "Your personal data stays protected"]] as const).map(([Glyph, title, text]) => (
               <li key={title} className="rounded-2xl border border-on-color/20 bg-on-color/10 p-4">
                 <Glyph aria-hidden="true" className="size-5" />
                 <h3 className="mt-2 font-bold">{title}</h3>

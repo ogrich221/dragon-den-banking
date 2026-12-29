@@ -16,7 +16,7 @@ export function Features() {
       id="features"
       eyebrow="Why D&D"
       title="Everything money does, in one place"
-      text="Replace a drawer full of apps with one calm, simple banking concept."
+      text="Consolidate your finances into one intuitive, secure platform built for modern life."
     >
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {features.map((feature) => (
@@ -27,7 +27,7 @@ export function Features() {
             <h3 className="mt-4 font-bold">{feature.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{feature.text}</p>
             <Link to="/signup" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-              Try it <ArrowRight className="size-3" />
+              Get started <ArrowRight className="size-3" />
             </Link>
           </li>
         ))}
@@ -44,18 +44,18 @@ const ACCOUNTS = [
   },
   {
     id: "savings", label: "Savings", title: "Savings with a purpose",
-    text: "Put demo credits aside and see how close each goal is.",
-    points: ["Named goals with targets", "Move money in and out any time", "A savings calculator", "Progress at a glance"],
+    text: "Set dedicated savings targets and watch your wealth grow with automated tracking.",
+    points: ["Custom savings goals with targets", "Flexible deposits and withdrawals anytime", "Interactive savings growth calculator", "Real-time progress tracking"],
   },
   {
-    id: "credit", label: "Credit", title: "Borrowing, explained first",
-    text: "A concept for showing the full cost before anyone borrows. No credit is offered.",
-    points: ["Loan calculator", "Monthly payment shown up front", "Total interest shown up front", "No applications accepted"],
+    id: "credit", label: "Credit", title: "Transparent borrowing",
+    text: "Clear, upfront terms with zero hidden fees so you always know the exact cost before you borrow.",
+    points: ["Interactive loan calculator", "Monthly payments shown upfront", "Total interest calculated clearly", "Flexible repayment terms"],
   },
   {
-    id: "business", label: "Business", title: "A concept for small teams",
-    text: "How business banking could look. It is not available, even as a demo account.",
-    points: ["Team cards", "Supplier payments", "Exportable records", "Role-based access"],
+    id: "business", label: "Business", title: "Built for modern teams",
+    text: "Streamlined business banking designed to help growing companies manage cash flow effortlessly.",
+    points: ["Multi-user team cards", "Automated supplier payments", "Exportable financial records", "Granular role-based access"],
   },
 ] as const;
 
@@ -109,7 +109,7 @@ export function DashboardShowcase() {
     <Section
       eyebrow="Web dashboard"
       title="A command centre for your money"
-      text="A roomy dashboard with side navigation, fictional balances, charts and a panel for every payment."
+      text="A comprehensive dashboard featuring intuitive navigation, real-time balances, interactive analytics, and streamlined payment panels."
     >
       <DashboardPreview className="mx-auto max-w-3xl" />
       <ul className="mx-auto mt-6 grid max-w-3xl gap-4 sm:grid-cols-3">

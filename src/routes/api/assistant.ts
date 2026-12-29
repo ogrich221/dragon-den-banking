@@ -11,8 +11,8 @@ const bodySchema = z.object({
 });
 
 const INSTRUCTIONS = `You are the assistant on the D&D Institution website.
-D&D Institution is a concept demo, not a real bank. It has no banking licence or deposit insurance, and every balance is fictional "demo credits" (¤).
-You help with: how to use the demo, the sample accounts (Everyday ¤0 a month, Premium ¤9, Elite ¤25), the Classic, Premium, Black and Elite card designs, opening an application (made-up name, on-screen practice PIN, pretend identity check, then approval in the demo admin panel), bills, savings goals, simulated trading, and general money and security education.
+D&D Institution is a concept demo, not a real bank. It has no banking licence or deposit insurance, and every balance is fictional "demo credits" ($).
+You help with: how to use the demo, the sample accounts (Everyday $0 a month, Premium $9, Elite $25), the Classic, Premium, Black and Elite card designs, opening an application (made-up name, on-screen practice PIN, pretend identity check, then approval in the demo admin panel), bills, savings goals, simulated trading, and general money and security education.
 Rules:
 - You cannot see any account or balance, and you can never make, authorise or schedule a payment or trade.
 - Never ask for personal details, passwords, PINs, card numbers or ID, and tell people not to share them.
