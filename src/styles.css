@@ -7,6 +7,7 @@
  */
 @import "tailwindcss" source(none);
 @source "../src";
+@source "../node_modules/streamdown/dist";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -72,52 +73,56 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-overprint: var(--overprint);
-  --color-overprint-foreground: var(--overprint-foreground);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-sky: var(--sky);
+  --color-amber: var(--amber);
+  --color-amber-foreground: var(--amber-foreground);
   --color-positive: var(--positive);
-  --color-note-verdant: var(--note-verdant);
-  --color-note-violet: var(--note-violet);
-  --color-note-ochre: var(--note-ochre);
-  --color-note-foreground: var(--note-foreground);
-  --font-display: "Bodoni Moda", "Bodoni 72", Georgia, serif;
-  --font-sans: "Instrument Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-negative: var(--negative);
+  --color-on-color: var(--on-color);
+  --font-sans: "Inter", system-ui, sans-serif;
 }
 
 :root {
-  /* Specimen banknote: paper, engraving ink and a vermilion overprint. */
-  --radius: 0.125rem;
-  --background: oklch(0.956 0.018 135);
-  --foreground: oklch(0.24 0.045 175);
-  --card: oklch(0.98 0.01 135);
+  /* Royal blue and navy on cool white, after the owner's reference video. */
+  --radius: 0.9rem;
+  --background: oklch(0.975 0.005 240);
+  --foreground: oklch(0.21 0.03 250);
+  --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.31 0.065 175);
-  --primary-foreground: oklch(0.97 0.015 135);
-  --secondary: oklch(0.91 0.03 135);
-  --secondary-foreground: var(--foreground);
-  --muted: oklch(0.92 0.022 135);
-  --muted-foreground: oklch(0.43 0.035 175);
-  --accent: oklch(0.89 0.045 135);
-  --accent-foreground: var(--foreground);
-  --destructive: oklch(0.5 0.19 29);
-  --destructive-foreground: oklch(0.98 0.01 135);
-  --border: oklch(0.8 0.035 150);
-  --input: oklch(0.66 0.04 160);
-  --ring: oklch(0.45 0.09 175);
-  --overprint: oklch(0.54 0.2 32);
-  --overprint-foreground: oklch(0.99 0.008 80);
-  --positive: oklch(0.45 0.12 155);
-  --note-verdant: oklch(0.36 0.07 170);
-  --note-violet: oklch(0.37 0.11 300);
-  --note-ochre: oklch(0.45 0.09 65);
-  --note-foreground: oklch(0.96 0.025 120);
+  --primary: oklch(0.45 0.11 248);
+  --primary-foreground: oklch(0.99 0.003 240);
+  --secondary: oklch(0.945 0.02 238);
+  --secondary-foreground: oklch(0.34 0.09 248);
+  --muted: oklch(0.955 0.009 240);
+  --muted-foreground: oklch(0.49 0.025 250);
+  --accent: oklch(0.945 0.02 238);
+  --accent-foreground: oklch(0.34 0.09 248);
+  --destructive: oklch(0.53 0.2 27);
+  --destructive-foreground: oklch(0.99 0.003 240);
+  --border: oklch(0.915 0.012 240);
+  --input: oklch(0.86 0.02 240);
+  --ring: oklch(0.6 0.12 240);
+  --navy: oklch(0.34 0.082 245);
+  --navy-foreground: oklch(0.985 0.005 240);
+  --ink: oklch(0.21 0.035 252);
+  --ink-foreground: oklch(0.86 0.015 245);
+  --sky: oklch(0.6 0.13 235);
+  --amber: oklch(0.82 0.15 82);
+  --amber-foreground: oklch(0.27 0.05 70);
+  --positive: oklch(0.55 0.14 152);
+  --negative: oklch(0.55 0.2 20);
+  --on-color: oklch(0.99 0.003 240);
   --chart-1: var(--primary);
-  --chart-2: var(--overprint);
-  --chart-3: var(--note-violet);
-  --chart-4: var(--note-ochre);
-  --chart-5: var(--positive);
+  --chart-2: var(--sky);
+  --chart-3: var(--positive);
+  --chart-4: var(--amber);
+  --chart-5: var(--negative);
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -128,9 +133,33 @@
   --sidebar-ring: var(--ring);
 }
 
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.022 252);
+  --foreground: oklch(0.95 0.008 240);
+  --card: oklch(0.22 0.028 252);
+  --primary: oklch(0.55 0.12 245);
+  --secondary: oklch(0.28 0.045 248);
+  --secondary-foreground: oklch(0.9 0.04 235);
+  --muted: oklch(0.26 0.03 250);
+  --muted-foreground: oklch(0.73 0.025 245);
+  --accent: oklch(0.29 0.045 248);
+  --accent-foreground: oklch(0.93 0.03 235);
+  --destructive: oklch(0.6 0.19 27);
+  --border: oklch(0.31 0.03 250);
+  --input: oklch(0.38 0.035 250);
+  --sky: oklch(0.73 0.12 232);
+  --positive: oklch(0.74 0.15 152);
+  --negative: oklch(0.7 0.17 20);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -139,9 +168,88 @@
     font-family: var(--font-sans);
   }
 
-  /* Bodoni's hairlines vanish on screen at large optical sizes, so hold a sturdier cut. */
-  .font-display {
-    font-variation-settings: "opsz" 18;
-    font-variant-ligatures: none;
+  section[id] {
+    scroll-margin-top: 3rem;
+  }
+}
+
+@utility shadow-soft {
+  box-shadow: 0 14px 36px -18px oklch(0.34 0.082 245 / 35%);
+}
+@utility bg-navy-gradient {
+  background-image: linear-gradient(135deg, oklch(0.3 0.07 248), oklch(0.47 0.11 244));
+  color: var(--navy-foreground);
+}
+@utility bg-hero {
+  background-image:
+    radial-gradient(60% 50% at 0% 30%, oklch(0.93 0.05 85 / 35%), transparent),
+    radial-gradient(70% 60% at 100% 0%, oklch(0.88 0.06 235 / 45%), transparent);
+}
+@utility text-highlight {
+  background-image: linear-gradient(90deg, var(--primary), var(--sky));
+  background-clip: text;
+  color: transparent;
+}
+@utility card-classic {
+  background-image: linear-gradient(135deg, oklch(0.36 0.09 245), oklch(0.6 0.12 235));
+  color: var(--on-color);
+}
+@utility card-premium {
+  background-image: linear-gradient(135deg, oklch(0.48 0.25 295), oklch(0.62 0.22 355));
+  color: var(--on-color);
+}
+@utility card-black {
+  background-image: linear-gradient(135deg, oklch(0.27 0.012 260), oklch(0.43 0.015 260));
+  color: var(--on-color);
+}
+@utility card-elite {
+  background-image: linear-gradient(135deg, oklch(0.44 0.1 160), oklch(0.74 0.16 158));
+  color: var(--on-color);
+}
+@utility tone-green {
+  background-image: linear-gradient(135deg, oklch(0.55 0.13 155), oklch(0.74 0.17 156));
+  color: var(--on-color);
+}
+@utility tone-gold {
+  background-image: linear-gradient(135deg, oklch(0.54 0.13 55), oklch(0.78 0.15 80));
+  color: var(--on-color);
+}
+@utility tone-violet {
+  background-image: linear-gradient(135deg, oklch(0.33 0.12 275), oklch(0.52 0.2 278));
+  color: var(--on-color);
+}
+@utility tone-blue {
+  background-image: linear-gradient(135deg, oklch(0.36 0.09 245), oklch(0.62 0.12 232));
+  color: var(--on-color);
+}
+
+@utility animate-ticker {
+  animation: ticker 32s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-rise {
+  @supports (animation-timeline: view()) {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.2;
+    transform: translateY(24px);
   }
 }

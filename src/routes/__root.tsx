@@ -4,13 +4,14 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import { DemoRibbon, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { BackToTop, DemoRibbon, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -80,10 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#0b4a7a" },
       { title: "D&D Institution — Demo, not a real bank" },
-      { name: "description", content: "Demo — not a real bank. A banking concept with fictional balances." },
+      { name: "description", content: "Demo — not a real bank. A digital banking concept with fictional balances." },
       { property: "og:title", content: "D&D Institution — Demo, not a real bank" },
-      { property: "og:description", content: "Demo — not a real bank. A banking concept with fictional balances." },
+      { property: "og:description", content: "Demo — not a real bank. A digital banking concept with fictional balances." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -93,9 +95,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Mono:wght@400;600&family=Instrument+Sans:wght@400..700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/icon-180.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   }),
   shellComponent: RootShell,
@@ -121,6 +125,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { pathname } = useLocation();
+  // The dashboard and back office are apps of their own, without the marketing footer.
+  const isApp = pathname.startsWith("/dashboard") || pathname.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -128,9 +135,10 @@ function RootComponent() {
         <SiteHeader />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
-        <SiteFooter />
+        {!isApp && <SiteFooter />}
       </div>
-      <Toaster position="bottom-right" />
+      {!isApp && <BackToTop />}
+      <Toaster position="top-center" offset={48} />
     </QueryClientProvider>
   );
 }

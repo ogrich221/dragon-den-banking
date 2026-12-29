@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from "react";
+import { toast } from "sonner";
 
-import { bankSchema, seedBank, type Bank } from "./demo-bank";
+import { bankSchema, seedBank, type Bank, type Result } from "./demo-bank";
 
 // Demo state stays in this browser tab. Nothing is sent to a server.
-const KEY = "dd-demo-bank";
+const KEY = "dd-demo-bank-v2";
 const initial = seedBank();
 let current: Bank | null = null;
 const listeners = new Set<() => void>();
@@ -38,6 +39,19 @@ export function setBank(next: Bank): void {
 export function resetBank(): void {
   setBank(seedBank());
 }
+
+/** Saves a successful change and tells the visitor how it went. */
+export function commit(result: Result, success: string): boolean {
+  if (!result.ok) {
+    toast.error(result.error);
+    return false;
+  }
+  setBank(result.bank);
+  toast.success(success);
+  return true;
+}
+
+export const now = () => new Date().toISOString();
 
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);

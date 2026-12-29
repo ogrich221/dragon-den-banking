@@ -50,3 +50,5 @@ Common findings:
 
 - Demo state lives only in the visitor's browser tab (`src/lib/demo-store.ts`): no real accounts, server storage, or personal or payment details — why: this concept must not be able to collect from or mislead real people.
 - The demo label is rendered by the document shell in `__root.tsx` — why: every page, error states included, must carry it.
+- The one server call is the public homepage assistant (`src/routes/api/assistant.ts`): it gets no customer data and has no tools — why: it has no sign-in and must never be able to act on an account.
+- Admin changes go through `src/lib/demo-admin.ts`, which checks the role and writes the audit record — why: no change may skip either.
